@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "mcp-go-gemini": {
+      "command": "/path/to/your/mcp-go-gemini",
+      "env": {
+        "GEMINI_API_KEY": "your-gemini-api-key-here"
+      }
+    }
+  }
+}
