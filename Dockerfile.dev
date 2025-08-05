@@ -1,0 +1,47 @@
+# Development Dockerfile with live reload
+FROM golang:1.21-alpine AS dev
+
+WORKDIR /app
+
+# Install air for live reload
+RUN go install github.com/cosmtrek/air@latest
+
+# Copy go mod files
+COPY go.mod go.sum ./
+
+# Download dependencies
+RUN go mod download
+
+# Copy source code
+COPY . .
+
+# Create air config
+RUN echo 'root = "."' > .air.toml
+RUN echo 'testdata_dir = "testdata"' >> .air.toml
+RUN echo 'tmp_dir = "tmp"' >> .air.toml
+RUN echo '' >> .air.toml
+RUN echo '[build]' >> .air.toml
+RUN echo '  args_bin = []' >> .air.toml
+RUN echo '  bin = "./tmp/main"' >> .air.toml
+RUN echo '  cmd = "go build -o ./tmp/main ."' >> .air.toml
+RUN echo '  delay = 1000' >> .air.toml
+RUN echo '  exclude_dir = ["assets", "tmp", "vendor", "testdata"]' >> .air.toml
+RUN echo '  exclude_file = []' >> .air.toml
+RUN echo '  exclude_regex = ["_test.go"]' >> .air.toml
+RUN echo '  exclude_unchanged = false' >> .air.toml
+RUN echo '  follow_symlink = false' >> .air.toml
+RUN echo '  full_bin = ""' >> .air.toml
+RUN echo '  include_dir = []' >> .air.toml
+RUN echo '  include_ext = ["go", "tpl", "tmpl", "html"]' >> .air.toml
+RUN echo '  include_file = []' >> .air.toml
+RUN echo '  kill_delay = "0s"' >> .air.toml
+RUN echo '  log = "build-errors.log"' >> .air.toml
+RUN echo '  poll = false' >> .air.toml
+RUN echo '  poll_interval = 0' >> .air.toml
+RUN echo '  rerun = false' >> .air.toml
+RUN echo '  rerun_delay = 500' >> .air.toml
+RUN echo '  send_interrupt = false' >> .air.toml
+RUN echo '  stop_on_root = false' >> .air.toml
+
+# Default command
+CMD ["air", "-c", ".air.toml"]

@@ -4,11 +4,23 @@ services:
   mcp-go-gemini:
     build: .
     environment:
-      - GEMINI_API_KEY=AIzaSyC0MdgM40z_WUtT75DXtsQLCiAuo1TfOwk
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
     stdin_open: true
     tty: true
     volumes:
       - ./logs:/var/log/mcp-go-gemini
     restart: unless-stopped
-    ports:
-      - "8080:8080"
+    
+  # Development service with live reload
+  mcp-go-gemini-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - .:/app
+      - /app/mcp-go-gemini
+    stdin_open: true
+    tty: true
+    profiles: ["dev"]

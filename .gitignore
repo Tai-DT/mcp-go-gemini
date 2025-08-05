@@ -17,8 +17,8 @@
 # Go workspace file
 go.work
 
-# Environment variables - KEEP .env for demo but normally ignore
-# .env
+# Environment variables - IMPORTANT: Never commit real API keys
+.env
 
 # IDE files
 .vscode/
@@ -38,7 +38,6 @@ Thumbs.db
 
 # Log files
 *.log
-logs/
 
 # Binary files
 mcp-go-gemini
@@ -48,5 +47,5 @@ mcp-go-gemini_unix
 coverage.out
 coverage.html
 
-# Test files
-quick_test.go
+# Test files with real API keys
+test_gemini.go
